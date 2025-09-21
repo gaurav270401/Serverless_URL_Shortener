@@ -1,12 +1,23 @@
-# Welcome to your CDK JavaScript project
+# AWS Serverless URL Shortener 🚀
 
-This is a blank project for CDK development with JavaScript.
+This project is a serverless URL shortener built using AWS CDK.
 
-The `cdk.json` file tells the CDK Toolkit how to execute your app. The build step is not required when using JavaScript.
+## Tech Stack
+- AWS CDK (Infrastructure as Code)
+- AWS Lambda (backend compute)
+- DynamoDB (database for URLs with TTL expiry)
+- API Gateway (REST endpoints)
 
-## Useful commands
+## Features
+- Shorten a given URL and store it in DynamoDB
+- Retrieve original URL by short ID
+- TTL support (automatic expiration of URLs)
 
-* `npm run test`         perform the jest unit tests
-* `npx cdk deploy`       deploy this stack to your default AWS account/region
-* `npx cdk diff`         compare deployed stack with current state
-* `npx cdk synth`        emits the synthesized CloudFormation template
+## API Endpoints
+- POST `/create` → create short URL
+- GET `/{shortId}` → redirect to original URL
+
+## How to Deploy
+```bash
+cdk synth
+cdk deploy
